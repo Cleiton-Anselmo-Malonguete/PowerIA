@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qual é o teu caminho com a IA?</title>
+<meta name="claude:search" content="Quiz de cinco páginas sobre como usar inteligência artificial. Cada resposta adapta as perguntas seguintes e o final apresenta o ebook O Poder da IA com um botão de compra.">
+<style>
+:root{color-scheme:light;--bg:#f4f7f5;--card:#fff;--ink:#101815;--soft:#56655f;--line:#d5ded9;--acc:#0b7a43;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b100e;--card:#151d19;--ink:#eef5f1;--soft:#a7b8b0;--line:#2b3832;--acc:#2fd47a;--on:#04210f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b100e;--card:#151d19;--ink:#eef5f1;--soft:#a7b8b0;--line:#2b3832;--acc:#2fd47a;--on:#04210f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:24px 18px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+small{color:var(--soft)}h1{font-size:1.65rem;line-height:1.25;margin:12px 0 20px}
+button,.buy{display:block;width:100%;font:inherit;border-radius:14px;padding:15px 16px;margin:10px 0;cursor:pointer}
+.op{background:var(--card);color:var(--ink);border:2px solid var(--line);text-align:left}
+.op:hover,.op:focus-visible{border-color:var(--acc)}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline}
+.box{background:var(--card);border:2px solid var(--acc);border-radius:18px;padding:18px;margin:14px 0}
+.box h2{margin:0 0 8px;color:var(--acc)}
+.buy{background:var(--acc);color:var(--on);text-align:center;text-decoration:none;font-weight:800;font-size:1.2rem}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script>
+const Q=(t,o)=>({t,o:o.split('|')});
+const start=Q('O que queres conseguir com a IA?','Ganhar dinheiro|Poupar tempo|Aprender mais|Fazer crescer o meu negócio');
+const paths=[
+{qs:[Q('Que serviço gostarias de vender?','Publicações para redes sociais|Currículos e documentos|Menus e cartazes|Ainda não sei'),
+Q('O que mais te trava para avançar?','Não sei encontrar clientes|Não sei fazer bons pedidos à IA|Falta de confiança|Não sei quanto cobrar'),
+Q('Quanto tempo podes dedicar para ultrapassar isso?','Menos de 3 horas por semana|3 a 7 horas por semana|1 a 2 horas por dia|Mais de 2 horas por dia'),
+Q('Com esse tempo, qual será o teu primeiro passo?','Criar uma amostra|Falar com um possível cliente|Praticar os pedidos|Calcular o meu preço')],
+why:'ajuda-te a escolher um serviço, mostrar uma amostra, definir preços e procurar o primeiro cliente, sem promessas de dinheiro fácil.',cap:'Capítulos 5 (ganhar dinheiro) e 17 (clientes)'},
+{qs:[Q('Que tarefa te ocupa mais?','Responder a mensagens|Escrever documentos|Organizar a semana|Criar publicações'),
+Q('Quanto tempo gastas nessa tarefa?','Menos de 1 hora por semana|1 a 3 horas por semana|4 a 7 horas por semana|Mais de 7 horas por semana'),
+Q('Já usaste IA para reduzir esse tempo?','Nunca|Uma ou duas vezes|Às vezes, com fracos resultados|Sim, e quero melhorar'),
+Q('O que farias com o tempo que poupasses?','Descansar|Estar com a família|Estudar|Criar rendimento')],
+why:'mostra como fazer melhores pedidos, rever as respostas e organizar uma rotina que poupa tempo onde realmente compensa.',cap:'Capítulos 3 (melhores resultados) e 18 (semana produtiva)'},
+{qs:[Q('O que queres aprender?','Uma língua|Programação|Matérias da escola ou faculdade|Uma competência profissional'),
+Q('Como aprendes melhor isso?','Com explicações simples|Com exercícios|Com exemplos práticos|A conversar'),
+Q('Quanto podes praticar dessa forma?','10 minutos por dia|30 minutos por dia|1 hora por dia|Só ao fim de semana'),
+Q('Com essa prática, qual é a tua meta?','Passar num exame|Conseguir emprego|Criar um projecto|Ganhar confiança')],
+why:'ensina a usar a IA como tutor, que dá pistas e faz perguntas, para aprenderes de verdade sem ficares dependente.',cap:'Capítulos 12 (tutor digital) e 7 (não ficar refém)'},
+{qs:[Q('Que área do negócio queres melhorar?','Atendimento|Divulgação|Stock e contas|Organização'),
+Q('Qual é a maior dificuldade nessa área?','Falta de tempo|Falta de ideias|Cometemos muitos erros|Não sei por onde começar'),
+Q('Como usas a IA hoje para resolver isso?','Não uso|Uso para textos|Uso de vez em quando|Uso muitas vezes, mas sem método'),
+Q('Que resultado queres primeiro?','Responder mais depressa|Chegar a mais pessoas|Controlar melhor o dinheiro|Ter menos erros')],
+why:'traz métodos para atender, divulgar e organizar o negócio, e explica o que nunca deves entregar à IA sem rever.',cap:'Capítulos 13 (pequenos negócios) e 16 (automatização)'}];
+let a=[];
+const app=document.getElementById('app');
+function show(){
+ const n=a.length;
+ if(n===5){
+  const p=paths[a[0]],ch=a.map((x,i)=>(i?p.qs[i-1]:start).o[x]);
+  app.innerHTML=`<div class="bar"><i style="width:100%"></i></div><small>Página 5 de 5 · Concluído</small>
+  <h1>O teu caminho: ${ch[0]}</h1>
+  <p>Escolheste <b>${ch[1]}</b> e a tua última resposta foi <b>${ch[4]}</b>. Agora falta transformar a intenção em prática.</p>
+  <div class="box"><h2>📘 O Poder da IA</h2><p><b>Porque é importante para ti:</b> o livro ${p.why}</p><p>👉 Começa pelos ${p.cap}.</p><p>Inclui pedidos prontos a usar e um plano de 7 dias.</p></div>
+  <a class="buy" href="https://checkout.escalepay.com/1667991" target="_blank" rel="noopener">QUERO O EBOOK</a>
+  <small>Os resultados dependem da tua prática e do teu trabalho.</small>`;
+ }else{
+  const q=n?paths[a[0]].qs[n-1]:start;
+  const prev=n?(n>1?paths[a[0]].qs[n-2]:start).o[a[n-1]]:'';
+  app.innerHTML=`<div class="bar"><i style="width:${n*20}%"></i></div><small>Página ${n+1} de 5</small>
+  <p><small>${n?'Escolheste: <b>'+prev+'</b>':'Responde a 5 perguntas e descobre o teu caminho.'}</small></p>
+  <h1>${q.t}</h1>${q.o.map((o,i)=>`<button class="op" data-i="${i}">${'ABCD'[i]}) ${o}</button>`).join('')}`;
+ }
+ if(n)app.insertAdjacentHTML('beforeend','<button class="link" data-back>Voltar</button><button class="link" data-reset>Recomeçar</button>');
+ scrollTo(0,0);
+}
+app.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i!==undefined)a.push(+b.dataset.i);else if('back'in b.dataset)a.pop();else a=[];show()};
+show();
+</script>
+</body>
+</html>
